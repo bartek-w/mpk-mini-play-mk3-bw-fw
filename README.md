@@ -53,7 +53,7 @@ Read AGENTS.md and help me revert my Akai MPK mini Play mk3 back to the original
 - [`AGENTS.md`](AGENTS.md) — Safety-first flashing instructions for AI agents.
 - [`firmware/v00.23/`](firmware/v00.23/README.md) — Original stock Akai `v00.23` binary for AT32F415RBT7 (for reference and reverting).
 - [`firmware/v00.31/`](firmware/v00.31/) — Ready-to-flash prebuilt binary ([`mpk_mini_play_mk3_v00.31_at32.bin`](firmware/v00.31/mpk_mini_play_mk3_v00.31_at32.bin), no compilation required) plus complete buildable source code for **CUSTOM FIRMWARE BW v00.31**.
-- [`tools/`](tools/README.md) — Python scripts for CPU verification, image validation, USB HID flashing, and reproducible builds from source.
+- [`tools/`](tools/README.md) — Python scripts for CPU verification, image validation, USB HID flashing, reproducible builds from source, and local cross-platform Hardware-in-the-Loop (HIL) tests (`hil_v31_suite.py`).
 - [`native/`](native/Makefile) — C++17 AT32F415 hardware emulator, 9 unit test suites (`23,053` assertions, Release + ASan/UBSan), 56 end-to-end CUJ tests, and 16 firmware/bootloader verification checks (`make -C native test`).
 - [`docs/`](docs/) — End-user PDF guide and full Markdown feature documentation.
 

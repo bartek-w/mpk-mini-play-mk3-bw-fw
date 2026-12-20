@@ -47,10 +47,42 @@ python3 tools/flash_mpk.py --flash firmware/v00.31/mpk_mini_play_mk3_v00.31_at32
 
 ## 4. Build `v00.31` From Source
 
-Requires the **GNU Arm Embedded Toolchain** (`arm-none-eabi-gcc`, `arm-none-eabi-as`, `arm-none-eabi-ld`, `arm-none-eabi-objcopy`, `arm-none-eabi-nm`) and Python 3:
+Requires the **GNU Arm Embedded Toolchain** (`arm-none-eabi-gcc`, `arm-none-eabi-as`, `arm-none-eabi-ld`, `arm-none-eabi-objcopy`, `arm-none-eabi-nm`) and Python 3 (on macOS: `brew install arm-none-eabi-gcc`):
 
 ```bash
 make -C firmware/v00.31
 ```
 
 This runs `tools/build_firmware.py`, reproduces the bit-identical `firmware/v00.31/mpk_mini_play_mk3_v00.31_at32.bin`, and validates every immutable region against `firmware/v00.23/mpk_mini_play_mk3_v00.23_at32.bin`.
+
+## 5. Local Hardware-in-the-Loop (HIL) Verification Suite
+
+The repository includes a local, cross-platform HIL test suite (`tools/hil_v31_suite.py`, `tools/mpk_hil.py`, `tools/hil_worker.py`, `tools/hid_debug_worker.py`) that drives a real **MPK mini Play mk3** running **BW v00.31** over USB HID (`0xD0..0xD8`), captures live USB MIDI and stereo line-in audio in sync, and verifies 7 end-to-end scenarios (`HIL-01`..`HIL-07`: metronome timing, looper record/playback audio parity, drum note-repeat pressure, chord pads, knob FX filtering, and OLED/LED walkthrough).
+
+### Hardware Setup
+- Connect the MPK mini Play mk3 via **USB**.
+- Connect the controller's **3.5 mm headphone/line output** to your computer's **line-in / audio interface input**.
+
+### OS Dependencies
+- **Linux:** No Python pip packages required (uses native `/dev/hidraw*`, `/dev/snd/midi*` / `amidi`, and `arecord`; optional `sounddevice`, `sox`, or `ffmpeg` also supported).
+- **macOS:** Use Python `3.10+` (macOS's built-in `/usr/bin/python3` is `3.9`, so use Homebrew Python such as `python3.12` in a virtualenv) and install cross-platform HID, MIDI, and audio bindings (or use Homebrew `sox` / `ffmpeg` for audio):
+  ```bash
+  python3.12 -m venv .venv && source .venv/bin/activate
+  pip install hidapi sounddevice python-rtmidi
+  ```
+  > **External USB sound card / macOS gain tip:** If your macOS default input is the built-in mono microphone, select your external stereo interface explicitly via `--audio-dev "<device name or id>"` (from `--list-audio`). On USB mic-in / audio dongles, turn the OS input gain down to minimum (`0 dB` / no mic boost) in **System Settings → Sound → Input** and optionally pass `--volume 0.95` to maximize synth SNR without clipping or amplifying USB ground-loop hum.
+
+### Running HIL Tests Locally
+```bash
+# 1. Inspect detected HID/MIDI/audio backends and input devices
+python3 tools/hil_v31_suite.py --list-audio
+python3 tools/hil_v31_suite.py --probe
+
+# 2. Run the full 7-scenario HIL suite (uses default OS audio input on macOS / auto ALSA on Linux)
+python3 tools/hil_v31_suite.py
+
+# 3. Run specific scenarios or select an explicit audio backend/device
+python3 tools/hil_v31_suite.py --only HIL-01 HIL-02 --audio-backend sounddevice --audio-dev "Line"
+```
+
+Artifacts (`report.json`, `audio.wav`, `suite_summary.json`) are saved under `hil_runs/` (gitignored). Offline DSP and sync analyzer unit tests run automatically with `make -C native test` (`tools/test_mpk_hil_dsp.py`).

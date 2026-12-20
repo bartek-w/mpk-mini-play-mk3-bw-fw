@@ -1,6 +1,7 @@
 # Build artifacts
 firmware/*/build/
 native/build/
+hil_runs/
 *.o
 *.elf
 *.d
