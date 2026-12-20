@@ -1,0 +1,16 @@
+# Build artifacts
+firmware/*/build/
+*.o
+*.elf
+*.d
+
+# Python caches
+__pycache__/
+*.py[cod]
+.venv/
+
+# OS / Editor junk
+.DS_Store
+Thumbs.db
+*.swp
+*~
