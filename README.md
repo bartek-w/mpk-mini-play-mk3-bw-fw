@@ -6,6 +6,12 @@
 >
 > **Please note that custom firmware modifications are undertaken at your own risk and are not officially supported by Akai Professional.** Always verify your controller's CPU variant before flashing (see [firmware/v00.23/README.md](firmware/v00.23/README.md) and [tools/README.md](tools/README.md)).
 
+## Demo Video
+
+[![Akai MPK mini Play mk3 Custom Firmware: Looper & Metronome](https://img.youtube.com/vi/1sE_vnbfqY4/maxresdefault.jpg)](https://youtu.be/1sE_vnbfqY4)
+
+Watch on YouTube: **[Akai MPK mini Play mk3 Custom Firmware: Looper & Metronome](https://youtu.be/1sE_vnbfqY4)** *(audio captured directly from the built-in Dream SAM2635 synth)*.
+
 ## Main Functions
 
 - **Built-In Metronome** (3-tone Woodblock click & live OLED beat bars)
@@ -49,3 +55,7 @@ Read AGENTS.md and help me revert my Akai MPK mini Play mk3 back to the original
 - [`firmware/v00.31/`](firmware/v00.31/) — Ready-to-flash prebuilt binary ([`mpk_mini_play_mk3_v00.31_at32.bin`](firmware/v00.31/mpk_mini_play_mk3_v00.31_at32.bin), no compilation required) plus complete buildable source code for **CUSTOM FIRMWARE BW v00.31**.
 - [`tools/`](tools/README.md) — Python scripts for CPU verification, image validation, USB HID flashing, and reproducible builds from source.
 - [`docs/`](docs/) — End-user PDF guide and full Markdown feature documentation.
+
+## Acknowledgments
+
+A big thank you to **Akai Professional** and the **inMusic Support Team** for building such a fun, compact standalone instrument, providing the base stock `v00.23` firmware, and kindly allowing the original stock firmware file to be shared on GitHub as a safe factory recovery baseline for the community. All rights to the original hardware and stock firmware belong to Akai Professional / inMusic Brands, Inc.; custom firmware modifications in this repository are unofficial and not supported by Akai Professional.
