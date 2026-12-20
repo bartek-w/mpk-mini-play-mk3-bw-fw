@@ -3,7 +3,7 @@
 @ immutable_bootloader.s — Active Bootloader (0x08000000..0x08004FFF)
 @                        & Staged Bootloader (0x08005000..0x08009FFF).
 @
-@ Safety rationale (see docs/BOOTLOADER_SAFETY.md):
+@ Safety rationale:
 @   1. Cold-boot gate @ 0x08004024 samples KEYS + PADS A/B (PC13+PC9 on PB8=0)
 @      before jumping to App *(0x0800A004). Any change could lock out USB HID
 @      recovery (`C1/C2/C3/C4` handler @ 0x08002730).

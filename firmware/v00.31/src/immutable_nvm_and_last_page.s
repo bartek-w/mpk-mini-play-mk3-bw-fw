@@ -2,7 +2,7 @@
 @ DO NOT MODIFY — IMMUTABLE APP SENTINEL, 11 KiB NVM, LAST PAGE & FIXED TRAILER
 @ immutable_nvm_and_last_page.s — Fixed flash safety & calibration invariants.
 @
-@ Safety rationale (see docs/BOOTLOADER_SAFETY.md):
+@ Safety rationale:
 @   - 0x0801CBFE..0x0801CBFF (.immutable_sentinel = 0x0000): Must be written
 @     LAST during HID upload; != 0xFFFF marks valid App to Bootloader 0x08004038.
 @   - 0x0801CC00..0x0801F7FF (.immutable_nvm_reserved): 11 KiB zero-filled NVM

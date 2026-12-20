@@ -1,5 +1,6 @@
 # Build artifacts
 firmware/*/build/
+native/build/
 *.o
 *.elf
 *.d

@@ -21,7 +21,7 @@
 /* Fixed 1 KiB Flash page containing the App-valid sentinel at 0x0801CBFE..0x0801CBFF */
 #define AD21_SENTINEL_PAGE_ADDR 0x0801C800u
 
-/* Stock SRAM variables (fixed addresses verified against disasm/inc/sram_map.inc) */
+/* Stock SRAM variables (fixed addresses verified against inc/sram_map.inc) */
 #define AD21_TICK_20US          (*(volatile uint64_t *)0x20003F20u)
 #define AD21_USB_HID_RX_BUF     ((volatile uint8_t *)0x20003D98u)
 #define AD21_USB_HID_TX_BUF     ((uint8_t *)0x20003DB8u)

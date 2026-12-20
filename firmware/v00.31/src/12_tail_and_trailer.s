@@ -14,4 +14,4 @@
     .byte 0x00, 0x31                @ 0x0801FFF6..0x0801FFF7 BCD ver_maj, ver_min
 
 .section .trailer_checksum, "a", %progbits
-    .byte 0x00, 0x00                 @ 0x0801FFFE..0x0801FFFF BE sum16 patched by fw_asm_build.py
+    .byte 0x00, 0x00                 @ 0x0801FFFE..0x0801FFFF BE sum16 patched by tools/build_firmware.py
